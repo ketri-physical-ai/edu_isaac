@@ -1,0 +1,31 @@
+{
+  "schema_id": "so101.urdf_lerobot_zero.v1",
+  "robot_id": "my_awesome_follower_arm",
+  "calibration_sha256": "8e0f0770682d45ba568cdd71837fc4e5266f99b50d50a2fa47072be33a49736e",
+  "verified": true,
+  "verified_at": "2026-09-18T04:58:07+00:00",
+  "method": "arm held at the URDF zero pose, median of 32 reads, mean of 3 re-posed captures; wrist_roll adjusted by +90.000 deg; 2026-09-18 carried over to the recalibration (052af8b0) exactly: shift = -(dHoming) - dMid ticks, servo encoder unchanged (endstops agree within 5 ticks on lift/elbow); 2026-09-22 carried over to the recalibration (8e0f0770) exactly: shift = (dHoming + dMid) ticks x 360/4095, servo encoder unchanged (lower endpoints agree within 14 ticks)",
+  "note": "q_urdf_rad = sign * deg2rad(q_lerobot_deg) + zero_offset_rad",
+  "joints": {
+    "shoulder_pan": {
+      "sign": 1,
+      "zero_offset_rad": 0.314798567
+    },
+    "shoulder_lift": {
+      "sign": 1,
+      "zero_offset_rad": -0.01994662
+    },
+    "elbow_flex": {
+      "sign": 1,
+      "zero_offset_rad": -0.113286569
+    },
+    "wrist_flex": {
+      "sign": 1,
+      "zero_offset_rad": 0.004091614
+    },
+    "wrist_roll": {
+      "sign": 1,
+      "zero_offset_rad": 1.645212616
+    }
+  }
+}
