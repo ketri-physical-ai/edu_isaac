@@ -11,12 +11,18 @@ SO-ARM101 이 빨간 드럼통을 잡아 종이컵에 넣는 과제(`SO101-DrumC
 - 화면은 Newton 뷰어(`newton_gl`)라서 Isaac Sim GUI 와 무관.
 - 새 터미널에서 실행 권장(`lab` 을 실행한 터미널이어도 스크립트가 `VIRTUAL_ENV` 등을 해제함).
 
-## 실습 PC 준비 (PC 마다 한 번)
+## 수업 첫 단계: 코드 업데이트 · 실습 환경 설치 (학생이 터미널에 직접 입력, sudo 불필요)
 
 ```bash
+bash /data/shell/130_update-edu_isaac.sh   # edu_isaac 업데이트 (edu_ppo 포함)
 bash /data/shell/140_update-slot.sh        # /data/src/IsaacLabDrumCup 받기 (중앙 update.conf 의 SLOT_140)
-bash ~/edu_isaac/edu_ppo/00_setup.sh       # uv sync --locked + pytest + zero_agent, 마지막 줄 "실습 준비 완료"
+cd ~/edu_isaac/edu_ppo
+bash 00_setup.sh                           # uv sync --locked + pytest + zero_agent, 마지막 줄 "실습 준비 완료"
 ```
+
+- 수업 전 강사 준비(선택): PC 마다 `bash 00_setup.sh` 를 한 번 실행한 뒤 `rm -rf /data/src/IsaacLabDrumCup/.venv`. 패키지가 uv 캐시(~/.cache/uv)에 남아 수업 중 설치가 수십 초 안에 끝남.
+- `자산 파일 FAIL` → `cd /data/src/IsaacLabDrumCup && git lfs install && git lfs pull` 후 다시 실행.
+- 설치 중 `warning: build_system.requires … uv-build` 한 줄은 정상.
 
 설치 없이 확인만: `CHECK_ONLY=1 bash 00_setup.sh`.
 
